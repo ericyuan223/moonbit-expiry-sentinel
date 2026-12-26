@@ -1,0 +1,45 @@
+name: check (macOS)
+
+# macOS check kept separate from the push workflow: GitHub's macOS runner
+# pools repeatedly never allocate (queued ~15 min, then cancelled), and
+# continue-on-error does not cover queue cancellations. Running it on a
+# schedule + manual dispatch keeps macOS coverage without turning every
+# push red for an infrastructure problem.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+jobs:
+  check:
+    name: check (macos-latest)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: moon version
+        run: |
+          moon version --all
+
+      - name: moon update
+        run: |
+          moon update
+
+      - name: moon check
+        run: moon check --deny-warn
+
+      - name: format diff
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: moon test
+        run: |
+          moon test --target all
+
+      - name: moon test --release
+        run: |
+          moon test --target all --release
