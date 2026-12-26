@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "yuan/expiry_sentinel"
+package "ericyuan223/expiry_sentinel"
 
 import {
   "moonbitlang/core/debug",

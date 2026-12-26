@@ -9,13 +9,13 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "yuan/expiry_sentinel"
+name = "ericyuan223/expiry_sentinel"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = ""
+repository = "https://github.com/ericyuan223/moonbit-expiry-sentinel"
 
 license = "MIT"
 
