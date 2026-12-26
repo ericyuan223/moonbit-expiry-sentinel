@@ -1,0 +1,5 @@
+import {
+  "yuan/expiry_sentinel",
+}
+
+pkgtype(kind: "executable")
